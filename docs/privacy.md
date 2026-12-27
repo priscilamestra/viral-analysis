@@ -1,0 +1,11 @@
+# Privacidade dos provedores
+
+A migração para Gemini Embedding 2 foi autorizada em 15/12/2026, substituindo a restrição original de preservar embeddings OpenAI. Supabase e pgvector permanecem; ingestão e recuperação usam o mesmo modelo, com 3.072 dimensões (padrão do nó nativo n8n).
+
+O projeto Gemini utilizado foi identificado no AI Studio como nível gratuito. Segundo os [termos oficiais Gemini](https://aistudio.google.com/docs/terms#data-use-unpaid), entradas e respostas de serviços gratuitos podem ser usadas para melhoria dos produtos e examinadas por revisores humanos. Não enviar informações pessoais, confidenciais ou sensíveis. O tratamento é diferente em serviços pagos com faturamento ativo; uma chave cadastrada, por si só, não comprova essa condição.
+
+Antes da reindexação, DOC 1 e DOC 2 foram examinados: contêm metodologia genérica de marketing e exemplos de conteúdo, sem credenciais, dados de clientes ou registros pessoais identificados. Só seus quatro trechos e consultas genéricas foram enviados para embeddings. Livros e skills derivadas permaneceram privados e fora da ingestão Gemini. Consultas futuras ao RAG também chegam ao provedor: use conceitos genéricos, sem nomes, links privados ou transcrições de clientes.
+
+O agente Groq recebe a entrada curada e os trechos selecionados das três skills, necessários à geração. Armazenamento privado no Supabase não equivale a processamento exclusivamente local. Conforme a [documentação Groq](https://console.groq.com/docs/your-data), inferência não tem retenção por padrão, mas há exceções de diagnóstico e prevenção de abuso; controles ZDR existem e não foram alterados globalmente nesta implementação. Não há comprovação de ZDR habilitado nesta conta. Cada operador deve confirmar direitos de uso e políticas adequadas antes de processar conteúdo sensível.
+
+RLS e revogação de acesso público protegem documentos e referências. A credencial service_role permanece exclusivamente no n8n. A tabela de referências concede apenas SELECT a esse papel. Exportações removem credenciais, IDs operacionais, pinData e staticData. Templates são cópias privadas sem respostas ou dados reais. Não foram publicadas permissões de compartilhamento nem materiais protegidos.

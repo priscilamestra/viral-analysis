@@ -1,0 +1,24 @@
+*.env
+credentials/
+*.key
+node_modules/
+.DS_Store
+
+# Temporary Office lock files
+~$*
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# Private configuration, rendered operational IDs and copyrighted sources
+config/*.local.json
+build/
+private/
+*.pdf
+*.epub
+skills-private/
+__pycache__/

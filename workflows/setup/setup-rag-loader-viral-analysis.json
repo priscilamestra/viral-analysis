@@ -1,0 +1,328 @@
+{
+  "name": "03-setup-rag-loader-viral-analysis",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Ler metadados indexados",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Default Data Loader": {
+      "ai_document": [
+        [
+          {
+            "node": "Supabase Vector Store",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search files and folders": {
+      "main": [
+        [
+          {
+            "node": "Filtrar fontes permitidas e inéditas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download file": {
+      "main": [
+        [
+          {
+            "node": "Supabase Vector Store",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Recursive Character Text Splitter": {
+      "ai_textSplitter": [
+        [
+          {
+            "node": "Default Data Loader",
+            "type": "ai_textSplitter",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler metadados indexados": {
+      "main": [
+        [
+          {
+            "node": "Search files and folders",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filtrar fontes permitidas e inéditas": {
+      "main": [
+        [
+          {
+            "node": "Um documento por vez",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini Embedding 2": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Supabase Vector Store",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Um documento por vez": {
+      "main": [
+        null,
+        [
+          {
+            "node": "Download file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Supabase Vector Store": {
+      "main": [
+        [
+          {
+            "node": "Um documento por vez",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -672,
+        -32
+      ],
+      "id": "node-01",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "={{ $json.id }}",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -240,
+        -32
+      ],
+      "id": "node-02",
+      "name": "Download file"
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "tableName": {
+          "__rl": true,
+          "value": "documents",
+          "mode": "list"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreSupabase",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        -32
+      ],
+      "id": "node-03",
+      "name": "Supabase Vector Store"
+    },
+    {
+      "parameters": {
+        "dataType": "binary",
+        "loader": "textLoader",
+        "textSplittingMode": "custom",
+        "options": {
+          "metadata": {
+            "metadataValues": [
+              {
+                "name": "Name",
+                "value": "={{ $json.name }}"
+              },
+              {
+                "name": "knowledge_role",
+                "value": "methodology"
+              },
+              {
+                "name": "embedding_model",
+                "value": "gemini-embedding-2"
+              },
+              {
+                "name": "embedding_dimensions",
+                "value": "3072"
+              }
+            ]
+          }
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [
+        128,
+        160
+      ],
+      "id": "node-04",
+      "name": "Default Data Loader"
+    },
+    {
+      "parameters": {
+        "resource": "fileFolder",
+        "returnAll": true,
+        "filter": {
+          "folderId": {
+            "__rl": true,
+            "value": "__RAG_FOLDER_ID__",
+            "mode": "id"
+          },
+          "whatToSearch": "files"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -464,
+        -32
+      ],
+      "id": "node-05",
+      "name": "Search files and folders",
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "chunkSize": 3000,
+        "chunkOverlap": 300,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
+      "typeVersion": 1,
+      "position": [
+        224,
+        304
+      ],
+      "id": "node-06",
+      "name": "Recursive Character Text Splitter"
+    },
+    {
+      "id": "node-07",
+      "name": "Gemini Embedding 2",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -64,
+        160
+      ],
+      "parameters": {
+        "modelName": "={{ 'models/gemini-embedding-2' }}"
+      }
+    },
+    {
+      "id": "node-08",
+      "name": "Filtrar fontes permitidas e inéditas",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        150,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// n8n Code node: run once for all items, after Drive search.\n// The preceding metadata read must complete successfully; API failures stop ingestion.\nconst allowed = new Set([\n  'DOC 1 - Guia Estratégico de Conteúdo Viral.md',\n  'DOC 2 - Estrutura IHC.md',\n]);\nconst indexed = new Set(\n  $('Ler metadados indexados').all()\n    .map(item => item.json.metadata?.Name)\n    .filter(Boolean),\n);\nconst seen = new Set();\nreturn $input.all().filter(item => {\n  const name = item.json.name;\n  if (!allowed.has(name) || indexed.has(name) || seen.has(name)) return false;\n  seen.add(name);\n  return true;\n});\n"
+      }
+    },
+    {
+      "id": "node-09",
+      "name": "Ler metadados indexados",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -500,
+        0
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "https://__SUPABASE_PROJECT_REF__.supabase.co/rest/v1/documents?select=metadata",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "supabaseApi",
+        "options": {}
+      },
+      "alwaysOutputData": true
+    },
+    {
+      "id": "node-10",
+      "name": "Um documento por vez",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        360,
+        0
+      ],
+      "parameters": {
+        "batchSize": 1,
+        "options": {}
+      }
+    }
+  ],
+  "nodeGroups": [
+    {
+      "id": "sources",
+      "name": "Fontes permitidas",
+      "nodeNames": [
+        "Ler metadados indexados",
+        "Search files and folders",
+        "Filtrar fontes permitidas e inéditas"
+      ]
+    },
+    {
+      "id": "ingest",
+      "name": "Ingestão Gemini",
+      "nodeNames": [
+        "Download file",
+        "Supabase Vector Store",
+        "Default Data Loader",
+        "Gemini Embedding 2",
+        "Recursive Character Text Splitter"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,206 @@
+{
+  "model": "models/gemini-embedding-2",
+  "dimensions": 3072,
+  "chunk_size_characters": 3000,
+  "overlap_characters": 300,
+  "top_k": 8,
+  "corpus_chunks": 4,
+  "scope": "document-level expected relevance, eight generic queries; not passage-level relevance or a blind independent benchmark",
+  "top1_accuracy": 1,
+  "mrr": 1,
+  "document_recall_at_8": 1,
+  "cases": [
+    {
+      "id": "01",
+      "query": "O que significa a estrutura IHC e quais são seus três blocos?",
+      "expected": "DOC 2 - Estrutura IHC.md",
+      "status": "success",
+      "hits": [
+        {
+          "name": "DOC 2 - Estrutura IHC.md",
+          "score": 0.631857
+        },
+        {
+          "name": "DOC 2 - Estrutura IHC.md",
+          "score": 0.59165
+        },
+        {
+          "name": "DOC 1 - Guia Estratégico de Conteúdo Viral.md",
+          "score": 0.51117
+        },
+        {
+          "name": "DOC 1 - Guia Estratégico de Conteúdo Viral.md",
+          "score": 0.47464
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "query": "Como estruturar a história que prova o ponto e finalizar com moral e CTA sem empurrar produto?",
+      "expected": "DOC 2 - Estrutura IHC.md",
+      "status": "success",
+      "hits": [
+        {
+          "name": "DOC 2 - Estrutura IHC.md",
+          "score": 0.714451334311108
+        },
+        {
+          "name": "DOC 2 - Estrutura IHC.md",
+          "score": 0.709101642263136
+        },
+        {
+          "name": "DOC 1 - Guia Estratégico de Conteúdo Viral.md",
+          "score": 0.684746285818407
+        },
+        {
+          "name": "DOC 1 - Guia Estratégico de Conteúdo Viral.md",
+          "score": 0.627990581273472
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "query": "Quando usar lacuna de curiosidade ou quebra de padrão no gancho?",
+      "expected": "DOC 1 - Guia Estratégico de Conteúdo Viral.md",
+      "status": "success",
+      "hits": [
+        {
+          "name": "DOC 1 - Guia Estratégico de Conteúdo Viral.md",
+          "score": 0.730511454404767
+        },
+        {
+          "name": "DOC 2 - Estrutura IHC.md",
+          "score": 0.685166859512568
+        },
+        {
+          "name": "DOC 2 - Estrutura IHC.md",
+          "score": 0.682966552134342
+        },
+        {
+          "name": "DOC 1 - Guia Estratégico de Conteúdo Viral.md",
+          "score": 0.665662983903734
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "query": "Por que as pessoas salvam e compartilham conteúdo e o que essas ações representam?",
+      "expected": "DOC 1 - Guia Estratégico de Conteúdo Viral.md",
+      "status": "success",
+      "hits": [
+        {
+          "name": "DOC 1 - Guia Estratégico de Conteúdo Viral.md",
+          "score": 0.68929102293146
+        },
+        {
+          "name": "DOC 1 - Guia Estratégico de Conteúdo Viral.md",
+          "score": 0.667759994828701
+        },
+        {
+          "name": "DOC 2 - Estrutura IHC.md",
+          "score": 0.594910930980556
+        },
+        {
+          "name": "DOC 2 - Estrutura IHC.md",
+          "score": 0.554094430168301
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "query": "Como alternar tensão, pausas e alívio para reter a audiência?",
+      "expected": "DOC 1 - Guia Estratégico de Conteúdo Viral.md",
+      "status": "success",
+      "hits": [
+        {
+          "name": "DOC 1 - Guia Estratégico de Conteúdo Viral.md",
+          "score": 0.643300356569862
+        },
+        {
+          "name": "DOC 1 - Guia Estratégico de Conteúdo Viral.md",
+          "score": 0.627801798117064
+        },
+        {
+          "name": "DOC 2 - Estrutura IHC.md",
+          "score": 0.615428686141985
+        },
+        {
+          "name": "DOC 2 - Estrutura IHC.md",
+          "score": 0.609765713533851
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "query": "Quais são identificação, história e conteúdo nos três parágrafos do roteiro?",
+      "expected": "DOC 2 - Estrutura IHC.md",
+      "status": "success",
+      "hits": [
+        {
+          "name": "DOC 2 - Estrutura IHC.md",
+          "score": 0.637398698174886
+        },
+        {
+          "name": "DOC 2 - Estrutura IHC.md",
+          "score": 0.629750352211289
+        },
+        {
+          "name": "DOC 1 - Guia Estratégico de Conteúdo Viral.md",
+          "score": 0.563674552331135
+        },
+        {
+          "name": "DOC 1 - Guia Estratégico de Conteúdo Viral.md",
+          "score": 0.512241721153263
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "query": "Como combinar nostalgia, pertencimento e polarização sem ofender?",
+      "expected": "DOC 1 - Guia Estratégico de Conteúdo Viral.md",
+      "status": "success",
+      "hits": [
+        {
+          "name": "DOC 1 - Guia Estratégico de Conteúdo Viral.md",
+          "score": 0.642251591615334
+        },
+        {
+          "name": "DOC 1 - Guia Estratégico de Conteúdo Viral.md",
+          "score": 0.588115274906163
+        },
+        {
+          "name": "DOC 2 - Estrutura IHC.md",
+          "score": 0.537473949043399
+        },
+        {
+          "name": "DOC 2 - Estrutura IHC.md",
+          "score": 0.532061978219095
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "query": "Qual é a diferença entre a história que comprova um benefício e o aprendizado apresentado como moral?",
+      "expected": "DOC 2 - Estrutura IHC.md",
+      "status": "success",
+      "hits": [
+        {
+          "name": "DOC 2 - Estrutura IHC.md",
+          "score": 0.563646085696947
+        },
+        {
+          "name": "DOC 1 - Guia Estratégico de Conteúdo Viral.md",
+          "score": 0.556831187824153
+        },
+        {
+          "name": "DOC 2 - Estrutura IHC.md",
+          "score": 0.539023809825381
+        },
+        {
+          "name": "DOC 1 - Guia Estratégico de Conteúdo Viral.md",
+          "score": 0.499581023988281
+        }
+      ]
+    }
+  ]
+}

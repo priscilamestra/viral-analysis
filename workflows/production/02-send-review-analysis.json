@@ -1,0 +1,1500 @@
+{
+  "name": "02-send-review-analysis",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Sao_Paulo",
+    "callerPolicy": "workflowsFromSameOwner",
+    "executionTimeout": 1500
+  },
+  "connections": {
+    "SCHEDULE TRIGGER": {
+      "main": [
+        [
+          {
+            "node": "BUSCAR LINHAS OUTPUT",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "BUSCAR LINHAS OUTPUT": {
+      "main": [
+        [
+          {
+            "node": "FILTRAR REVIEWED",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "FILTRAR REVIEWED": {
+      "main": [
+        [
+          {
+            "node": "WAIT 3s",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "WAIT 3s": {
+      "main": [
+        [
+          {
+            "node": "RE-BUSCAR OUTPUT",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RE-BUSCAR OUTPUT": {
+      "main": [
+        [
+          {
+            "node": "CONFIRMAR STATUS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "LOOP BATCH": {
+      "main": [
+        [
+          {
+            "node": "LIBERAR LOCK",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "ATUALIZAR STATUS: Sending",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ATUALIZAR STATUS: Sending": {
+      "main": [
+        [
+          {
+            "node": "BUSCAR CLIENTS CONFIG",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Preparar erro operacional",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "BUSCAR CLIENTS CONFIG": {
+      "main": [
+        [
+          {
+            "node": "PROCESSAR DADOS",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Preparar erro operacional",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "PROCESSAR DADOS": {
+      "main": [
+        [
+          {
+            "node": "IF CLIENTE VÁLIDO",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF CLIENTE VÁLIDO": {
+      "main": [
+        [
+          {
+            "node": "BUSCAR PASTA MENSAL",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "MARCAR ERRO",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MARCAR ERRO": {
+      "main": [
+        [
+          {
+            "node": "LOOP BATCH",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "BUSCAR PASTA MENSAL": {
+      "main": [
+        [
+          {
+            "node": "RESOLVER PASTA",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Preparar erro operacional",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RESOLVER PASTA": {
+      "main": [
+        [
+          {
+            "node": "IF CRIAR PASTA",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF CRIAR PASTA": {
+      "main": [
+        [
+          {
+            "node": "CRIAR PASTA MENSAL",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "COPIAR DOC REVISADO",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "CRIAR PASTA MENSAL": {
+      "main": [
+        [
+          {
+            "node": "DEFINIR FOLDER ID",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Preparar erro operacional",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "DEFINIR FOLDER ID": {
+      "main": [
+        [
+          {
+            "node": "COPIAR DOC REVISADO",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "COPIAR DOC REVISADO": {
+      "main": [
+        [
+          {
+            "node": "PREPARAR DADOS PLANILHA",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Preparar erro operacional",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "PREPARAR DADOS PLANILHA": {
+      "main": [
+        [
+          {
+            "node": "VERIFICAR ABA MENSAL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "VERIFICAR ABA MENSAL": {
+      "main": [
+        [
+          {
+            "node": "RESOLVER ABA",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Preparar erro operacional",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RESOLVER ABA": {
+      "main": [
+        [
+          {
+            "node": "IF CRIAR ABA",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF CRIAR ABA": {
+      "main": [
+        [
+          {
+            "node": "CRIAR ABA MENSAL",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "GRAVAR NA PLANILHA CLIENTE",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "CRIAR ABA MENSAL": {
+      "main": [
+        [
+          {
+            "node": "FORMATAR HEADERS",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Preparar erro operacional",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GRAVAR NA PLANILHA CLIENTE": {
+      "main": [
+        [
+          {
+            "node": "ATUALIZAR LINHA INTERNA",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Preparar erro operacional",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ATUALIZAR LINHA INTERNA": {
+      "main": [
+        [
+          {
+            "node": "LOG SUCESSO",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Preparar erro operacional",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "LOG SUCESSO": {
+      "main": [
+        [
+          {
+            "node": "LOOP BATCH",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "FORMATAR HEADERS": {
+      "main": [
+        [
+          {
+            "node": "GRAVAR NA PLANILHA CLIENTE",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Preparar erro operacional",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "CONTROLE DE CONCORRENCIA": {
+      "main": [
+        [
+          {
+            "node": "LOOP BATCH",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "CONFIRMAR STATUS": {
+      "main": [
+        [
+          {
+            "node": "Adquirir lease de entrega",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Adquirir lease de entrega": {
+      "main": [
+        [
+          {
+            "node": "CONTROLE DE CONCORRENCIA",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "LIBERAR LOCK": {
+      "main": [
+        [
+          {
+            "node": "Liberar lease de entrega",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparar erro operacional": {
+      "main": [
+        [
+          {
+            "node": "MARCAR ERRO",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "seconds"
+            }
+          ]
+        }
+      },
+      "id": "node-01",
+      "name": "SCHEDULE TRIGGER",
+      "position": [
+        4336,
+        -1424
+      ],
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "__INTERNAL_SPREADSHEET_ID__"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "id",
+          "value": "__OUTPUT_SHEET_ID__"
+        },
+        "options": {
+          "dataLocationOnSheet": {
+            "values": {
+              "rangeDefinition": "specifyRangeA1",
+              "range": "A1:T"
+            }
+          }
+        }
+      },
+      "id": "node-02",
+      "name": "BUSCAR LINHAS OUTPUT",
+      "position": [
+        4528,
+        -1424
+      ],
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "cond-reviewed",
+              "leftValue": "={{ $json.status }}",
+              "operator": {
+                "operation": "equals",
+                "type": "string"
+              },
+              "rightValue": "reviewed"
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          }
+        },
+        "options": {}
+      },
+      "id": "node-03",
+      "name": "FILTRAR REVIEWED",
+      "position": [
+        4720,
+        -1424
+      ],
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "amount": 3
+      },
+      "id": "node-04",
+      "name": "WAIT 3s",
+      "position": [
+        4928,
+        -1424
+      ],
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "__INTERNAL_SPREADSHEET_ID__",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "id",
+          "value": "__OUTPUT_SHEET_ID__"
+        },
+        "options": {
+          "dataLocationOnSheet": {
+            "values": {
+              "rangeDefinition": "specifyRangeA1",
+              "range": "A1:T"
+            }
+          }
+        }
+      },
+      "id": "node-05",
+      "name": "RE-BUSCAR OUTPUT",
+      "position": [
+        5152,
+        -1424
+      ],
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5
+    },
+    {
+      "parameters": {
+        "jsCode": "const originalItems = $('WAIT 3s').all().map(i => i.json);\nconst freshRows = $('RE-BUSCAR OUTPUT').all().map(i => i.json);\n\nconst normalize = (value) => String(value ?? '').trim();\nconst normalizeStatus = (value) => normalize(value).toLowerCase();\n\nconst confirmed = [];\n\nfor (const orig of originalItems) {\n  const analysisUrl = normalize(orig.analysis_url);\n\n  if (!analysisUrl) {\n    console.log('[CONFIRMAR STATUS] Item ignorado: analysis_url vazio.');\n    continue;\n  }\n\n  // analysis_url é a identidade única da análise.\n  // Não usa mais video_url + timestamp para confirmar o registro.\n  const fresh = freshRows.find(r =>\n    normalize(r.analysis_url) === analysisUrl\n  );\n\n  if (!fresh) {\n    console.log(`[CONFIRMAR STATUS] analysis_url não encontrada na releitura: ${analysisUrl}`);\n    continue;\n  }\n\n  if (normalizeStatus(fresh.status) !== 'reviewed') {\n    console.log(\n      `[CONFIRMAR STATUS] Registro encontrado, mas status atual é \"${fresh.status}\" e não \"reviewed\": ${analysisUrl}`\n    );\n    continue;\n  }\n\n  // Passa adiante a versão recém-lida da linha, não uma cópia antiga.\n  confirmed.push({ json: fresh });\n}\n\nreturn confirmed;\n"
+      },
+      "id": "node-06",
+      "name": "CONFIRMAR STATUS",
+      "position": [
+        5392,
+        -1424
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "node-07",
+      "name": "LOOP BATCH",
+      "position": [
+        5632,
+        -1424
+      ],
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "__INTERNAL_SPREADSHEET_ID__"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "id",
+          "value": "__OUTPUT_SHEET_ID__"
+        },
+        "columns": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [
+            "analysis_url"
+          ],
+          "schema": [
+            {
+              "id": "analysis_url",
+              "displayName": "analysis_url",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "value": {
+            "analysis_url": "={{ $json.analysis_url }}",
+            "status": "sending"
+          }
+        },
+        "options": {}
+      },
+      "id": "node-08",
+      "name": "ATUALIZAR STATUS: Sending",
+      "position": [
+        5872,
+        -1328
+      ],
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "onError": "continueErrorOutput",
+      "retryOnFail": false,
+      "maxTries": 3,
+      "waitBetweenTries": 1000
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "__CLIENTS_CONFIG_SPREADSHEET_ID__"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "id",
+          "value": 0
+        },
+        "options": {}
+      },
+      "id": "node-09",
+      "name": "BUSCAR CLIENTS CONFIG",
+      "position": [
+        6128,
+        -1328
+      ],
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "onError": "continueErrorOutput",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1000
+    },
+    {
+      "parameters": {
+        "jsCode": "const outputRow = $('LOOP BATCH').first().json;\nconst configs = $('BUSCAR CLIENTS CONFIG').all().map(i => i.json);\n\nconst isActive = (val) => {\n  const v = String(val || '').trim().toUpperCase();\n  return v === 'TRUE' || v === 'VERDADEIRO';\n};\n\nconst clientValue = outputRow.client || outputRow.Client || '';\nconst cfg = configs.find(c => (c.client || c.Client || '') === clientValue && isActive(c.active));\n\nif (!cfg) {\n  return [{ json: { ...outputRow, _error: true, _errorMsg: `Cliente \"${clientValue}\" nao encontrado ou inativo` } }];\n}\n\nconst ts = (outputRow.timestamp || '').replace(/^'/, '');\nconst monthNames = ['Janeiro','Fevereiro','Marco','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];\nconst monthNamesUpper = ['JANEIRO','FEVEREIRO','MARCO','ABRIL','MAIO','JUNHO','JULHO','AGOSTO','SETEMBRO','OUTUBRO','NOVEMBRO','DEZEMBRO'];\nlet date;\nconst parts = ts.match(/(\\d{2})\\/(\\d{2})\\/(\\d{4})/);\nif (parts) {\n  date = new Date(parseInt(parts[3]), parseInt(parts[2]) - 1, parseInt(parts[1]));\n} else {\n  date = new Date();\n}\nconst year = date.getFullYear();\nconst month = date.getMonth();\nconst monthNum = String(month + 1).padStart(2, '0');\n\nconst docMatch = (outputRow.analysis_url || '').match(/\\/d\\/([a-zA-Z0-9_-]+)/);\nconst doc_id = docMatch ? docMatch[1] : '';\n\nconst platformValue = outputRow.platform || outputRow.plataforma || 'N-A';\nconst nicheValue = outputRow.niche || 'N-A';\nconst docName = `${nicheValue} | ${ts || new Date().toLocaleDateString('pt-BR')} | ${platformValue}`;\n\nreturn [{ json: {\n  ...outputRow,\n  _error: false,\n  _client_spreadsheet_id: cfg.client_spreadsheet_id,\n  _client_main_folder_id: cfg.client_main_folder_id,\n  _month_sheet_name: `${monthNamesUpper[month]}`,\n  _month_folder_name: `${monthNamesUpper[month]} ${year}`,\n  _doc_id: doc_id,\n  _doc_name: docName,\n  _platform: platformValue\n}}];"
+      },
+      "id": "node-10",
+      "name": "PROCESSAR DADOS",
+      "position": [
+        6352,
+        -1328
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "cond-no-error",
+              "leftValue": "={{ $json._error }}",
+              "operator": {
+                "operation": "equals",
+                "type": "boolean"
+              },
+              "rightValue": false
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          }
+        },
+        "options": {}
+      },
+      "id": "node-11",
+      "name": "IF CLIENTE VÁLIDO",
+      "position": [
+        6592,
+        -1328
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "__INTERNAL_SPREADSHEET_ID__"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "id",
+          "value": "__OUTPUT_SHEET_ID__"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "matchingColumns": [
+            "analysis_url"
+          ],
+          "schema": [
+            {
+              "id": "analysis_url",
+              "displayName": "analysis_url",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "value": {
+            "analysis_url": "={{ $json.analysis_url || $('PROCESSAR DADOS').first().json.analysis_url }}",
+            "status": "error"
+          },
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "node-12",
+      "name": "MARCAR ERRO",
+      "position": [
+        6848,
+        -1056
+      ],
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4
+    },
+    {
+      "parameters": {
+        "resource": "fileFolder",
+        "queryString": "={{ $json._month_folder_name }}",
+        "limit": 2,
+        "filter": {
+          "folderId": {
+            "__rl": true,
+            "mode": "id",
+            "value": "={{ $json._client_main_folder_id }}"
+          },
+          "whatToSearch": "folders"
+        },
+        "options": {}
+      },
+      "alwaysOutputData": true,
+      "id": "node-13",
+      "name": "BUSCAR PASTA MENSAL",
+      "position": [
+        6848,
+        -1328
+      ],
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "onError": "continueErrorOutput",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1000
+    },
+    {
+      "parameters": {
+        "jsCode": "const prev = $('PROCESSAR DADOS').item.json;\nconst searchResults = $input.all();\nconst found = searchResults.length > 0 && searchResults[0].json && searchResults[0].json.id;\n\nreturn [{ json: {\n  ...prev,\n  _folder_id: found ? searchResults[0].json.id : '',\n  _create_folder: !found\n}}];"
+      },
+      "id": "node-14",
+      "name": "RESOLVER PASTA",
+      "position": [
+        7088,
+        -1328
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "cond-create",
+              "leftValue": "={{ $json._create_folder }}",
+              "operator": {
+                "operation": "equals",
+                "type": "boolean"
+              },
+              "rightValue": true
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          }
+        },
+        "options": {}
+      },
+      "id": "node-15",
+      "name": "IF CRIAR PASTA",
+      "position": [
+        7344,
+        -1328
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "resource": "folder",
+        "name": "={{ $json._month_folder_name }}",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $json._client_main_folder_id }}"
+        },
+        "options": {}
+      },
+      "id": "node-16",
+      "name": "CRIAR PASTA MENSAL",
+      "position": [
+        7584,
+        -1472
+      ],
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "onError": "continueErrorOutput",
+      "retryOnFail": false,
+      "maxTries": 3,
+      "waitBetweenTries": 1000
+    },
+    {
+      "parameters": {
+        "jsCode": "const prev = $('RESOLVER PASTA').item.json;\nconst createdId = $input.first().json.id || '';\nreturn [{ json: { ...prev, _folder_id: createdId, _create_folder: false } }];"
+      },
+      "id": "node-17",
+      "name": "DEFINIR FOLDER ID",
+      "position": [
+        7808,
+        -1472
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "operation": "copy",
+        "fileId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $json._doc_id }}"
+        },
+        "name": "={{ $json._doc_name }}",
+        "sameFolder": false,
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $json._folder_id }}"
+        },
+        "options": {}
+      },
+      "id": "node-18",
+      "name": "COPIAR DOC REVISADO",
+      "position": [
+        8048,
+        -1312
+      ],
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "onError": "continueErrorOutput",
+      "retryOnFail": false,
+      "maxTries": 3,
+      "waitBetweenTries": 1000
+    },
+    {
+      "parameters": {
+        "jsCode": "// Pega dados do item anterior (pode vir de IF CRIAR PASTA false ou DEFINIR FOLDER ID)\nconst prev = $input.first().json;\n\n// Se veio do COPIAR DOC REVISADO, o proprio input tem o id do doc copiado\nconst copiedDocId = prev.id || prev._copied_doc_id || '';\nconst copiedDocUrl = copiedDocId ? `https://docs.google.com/document/d/${copiedDocId}/edit` : '';\n\n// Recupera dados do PROCESSAR DADOS para garantir que temos tudo\nconst processData = $('PROCESSAR DADOS').item.json;\n\nreturn [{ json: {\n  ...processData,\n  _folder_id: prev._folder_id || processData._folder_id,\n  _copied_doc_url: copiedDocUrl,\n  _copied_doc_id: copiedDocId\n}}];"
+      },
+      "id": "node-19",
+      "name": "PREPARAR DADOS PLANILHA",
+      "position": [
+        8288,
+        -1312
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "url": "=https://sheets.googleapis.com/v4/spreadsheets/{{ $json._client_spreadsheet_id }}?fields=sheets.properties",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleSheetsOAuth2Api",
+        "options": {}
+      },
+      "id": "node-20",
+      "name": "VERIFICAR ABA MENSAL",
+      "position": [
+        8544,
+        -1312
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "onError": "continueErrorOutput",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1000
+    },
+    {
+      "parameters": {
+        "jsCode": "const prev = $('PREPARAR DADOS PLANILHA').item.json;\nconst sheetsData = $input.first().json;\nconst sheets = (sheetsData.sheets || []).map(s => s.properties.title);\nconst tabExists = sheets.includes(prev._month_sheet_name);\n\nreturn [{ json: {\n  ...prev,\n  _tab_exists: tabExists\n}}];"
+      },
+      "id": "node-21",
+      "name": "RESOLVER ABA",
+      "position": [
+        8784,
+        -1312
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "cond-no-tab",
+              "leftValue": "={{ $json._tab_exists }}",
+              "operator": {
+                "operation": "equals",
+                "type": "boolean"
+              },
+              "rightValue": false
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          }
+        },
+        "options": {}
+      },
+      "id": "node-22",
+      "name": "IF CRIAR ABA",
+      "position": [
+        9040,
+        -1312
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://sheets.googleapis.com/v4/spreadsheets/{{ $json._client_spreadsheet_id }}:batchUpdate",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleSheetsOAuth2Api",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ requests: [{ addSheet: { properties: { title: $json._month_sheet_name } } }] }) }}",
+        "options": {}
+      },
+      "id": "node-23",
+      "name": "CRIAR ABA MENSAL",
+      "position": [
+        9232,
+        -1456
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "onError": "continueErrorOutput",
+      "retryOnFail": false,
+      "maxTries": 3,
+      "waitBetweenTries": 1000
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $('RESOLVER ABA').item.json._client_spreadsheet_id }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "={{ $('RESOLVER ABA').item.json._month_sheet_name }}",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "timestamp": "={{ $('RESOLVER ABA').item.json.timestamp }}",
+            "video_url": "={{ $('RESOLVER ABA').item.json.video_url }}",
+            "platform": "={{ $('RESOLVER ABA').item.json.platform }}",
+            "niche": "={{ $('RESOLVER ABA').item.json.niche }}",
+            "target_niche": "={{ $('RESOLVER ABA').item.json.target_niche }}",
+            "views": "={{ $('RESOLVER ABA').item.json.views }}",
+            "likes": "={{ $('RESOLVER ABA').item.json.likes }}",
+            "comments": "={{ $('RESOLVER ABA').item.json.comments }}",
+            "saves": "={{ $('RESOLVER ABA').item.json.saves }}",
+            "shares": "={{ $('RESOLVER ABA').item.json.shares }}",
+            "transcript": "={{ $('RESOLVER ABA').item.json.transcript }}",
+            "hook": "={{ $('RESOLVER ABA').item.json.hook }}",
+            "trigger": "={{ $('RESOLVER ABA').item.json.trigger }}",
+            "comment_temperature": "={{ $('RESOLVER ABA').item.json.comment_temperature }}",
+            "why_it_worked": "={{ $('RESOLVER ABA').item.json.why_it_worked }}",
+            "summary_adaptation": "={{ $('RESOLVER ABA').item.json.summary_adaptation }}",
+            "analysis_url": "={{ $('RESOLVER ABA').item.json.analysis_url }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "timestamp",
+              "displayName": "timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "video_url",
+              "displayName": "video_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "platform",
+              "displayName": "platform",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "niche",
+              "displayName": "niche",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "target_niche",
+              "displayName": "target_niche",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "views",
+              "displayName": "views",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "likes",
+              "displayName": "likes",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "comments",
+              "displayName": "comments",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "saves",
+              "displayName": "saves",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "shares",
+              "displayName": "shares",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "transcript",
+              "displayName": "transcript",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "hook",
+              "displayName": "hook",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "trigger",
+              "displayName": "trigger",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "comment_temperature",
+              "displayName": "comment_temperature",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "why_it_worked",
+              "displayName": "why_it_worked",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "summary_adaptation",
+              "displayName": "summary_adaptation",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "analysis_url",
+              "displayName": "analysis_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "node-24",
+      "name": "GRAVAR NA PLANILHA CLIENTE",
+      "position": [
+        9648,
+        -1296
+      ],
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "onError": "continueErrorOutput",
+      "retryOnFail": false,
+      "maxTries": 3,
+      "waitBetweenTries": 1000
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "__INTERNAL_SPREADSHEET_ID__"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "id",
+          "value": "__OUTPUT_SHEET_ID__"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "analysis_url": "={{ $('PROCESSAR DADOS').first().json.analysis_url }}",
+            "client_sheets_url": "=https://docs.google.com/spreadsheets/d/{{ $('PROCESSAR DADOS').first().json._client_spreadsheet_id }}/edit",
+            "status": "sent"
+          },
+          "matchingColumns": [
+            "analysis_url"
+          ],
+          "schema": [
+            {
+              "id": "analysis_url",
+              "displayName": "analysis_url",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "client_sheets_url",
+              "displayName": "client_sheets_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "node-25",
+      "name": "ATUALIZAR LINHA INTERNA",
+      "position": [
+        9888,
+        -1296
+      ],
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "onError": "continueErrorOutput",
+      "retryOnFail": false,
+      "maxTries": 3,
+      "waitBetweenTries": 1000
+    },
+    {
+      "parameters": {
+        "jsCode": "const item = $input.first().json;\nconsole.log(`[FLUXO 2] [SUCCESS] Cliente: ${item.Client} | Video: ${item.video_url || 'N/A'} | Mês: ${item._month_sheet_name} | Doc: ${item._copied_doc_url || 'N/A'}`);\nreturn $input.all();"
+      },
+      "id": "node-26",
+      "name": "LOG SUCESSO",
+      "position": [
+        10096,
+        -1296
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://sheets.googleapis.com/v4/spreadsheets/{{ $('RESOLVER ABA').item.json._client_spreadsheet_id }}:batchUpdate",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleSheetsOAuth2Api",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"requests\": [\n    {\n      \"updateCells\": {\n        \"range\": {\n          \"sheetId\": {{ $('CRIAR ABA MENSAL').item.json.replies[0].addSheet.properties.sheetId }},\n          \"startRowIndex\": 0,\n          \"endRowIndex\": 1,\n          \"startColumnIndex\": 0,\n          \"endColumnIndex\": 17\n        },\n        \"rows\": [\n          {\n            \"values\": [\n              { \"userEnteredValue\": { \"stringValue\": \"timestamp\" } },\n              { \"userEnteredValue\": { \"stringValue\": \"video_url\" } },\n              { \"userEnteredValue\": { \"stringValue\": \"platform\" } },\n              { \"userEnteredValue\": { \"stringValue\": \"niche\" } },\n              { \"userEnteredValue\": { \"stringValue\": \"target_niche\" } },\n              { \"userEnteredValue\": { \"stringValue\": \"views\" } },\n              { \"userEnteredValue\": { \"stringValue\": \"likes\" } },\n              { \"userEnteredValue\": { \"stringValue\": \"comments\" } },\n              { \"userEnteredValue\": { \"stringValue\": \"saves\" } },\n              { \"userEnteredValue\": { \"stringValue\": \"shares\" } },\n              { \"userEnteredValue\": { \"stringValue\": \"transcript\" } },\n              { \"userEnteredValue\": { \"stringValue\": \"hook\" } },\n              { \"userEnteredValue\": { \"stringValue\": \"trigger\" } },\n              { \"userEnteredValue\": { \"stringValue\": \"comment_temperature\" } },\n              { \"userEnteredValue\": { \"stringValue\": \"why_it_worked\" } },\n              { \"userEnteredValue\": { \"stringValue\": \"summary_adaptation\" } },\n              { \"userEnteredValue\": { \"stringValue\": \"analysis_url\" } }\n            ]\n          }\n        ],\n        \"fields\": \"userEnteredValue\"\n      }\n    },\n    {\n      \"repeatCell\": {\n        \"range\": {\n          \"sheetId\": {{ $('CRIAR ABA MENSAL').item.json.replies[0].addSheet.properties.sheetId }},\n          \"startRowIndex\": 0,\n          \"endRowIndex\": 1,\n          \"startColumnIndex\": 0,\n          \"endColumnIndex\": 17\n        },\n        \"cell\": {\n          \"userEnteredFormat\": {\n            \"backgroundColor\": { \"red\": 0.851, \"green\": 0.824, \"blue\": 0.914 },\n            \"textFormat\": { \"bold\": true }\n          }\n        },\n        \"fields\": \"userEnteredFormat(backgroundColor,textFormat)\"\n      }\n    },\n    {\n      \"updateSheetProperties\": {\n        \"properties\": {\n          \"sheetId\": {{ $('CRIAR ABA MENSAL').item.json.replies[0].addSheet.properties.sheetId }},\n          \"gridProperties\": { \"frozenRowCount\": 1 }\n        },\n        \"fields\": \"gridProperties.frozenRowCount\"\n      }\n    }\n  ]\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        9424,
+        -1456
+      ],
+      "id": "node-27",
+      "name": "FORMATAR HEADERS",
+      "onError": "continueErrorOutput",
+      "retryOnFail": false,
+      "maxTries": 3,
+      "waitBetweenTries": 1000
+    },
+    {
+      "parameters": {
+        "jsCode": "if (!$input.first().json.acquired) return []; return $('CONFIRMAR STATUS').all();"
+      },
+      "id": "node-28",
+      "name": "CONTROLE DE CONCORRENCIA",
+      "position": [
+        5520,
+        -1600
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "jsCode": "// Libera a trava de concorrencia quando o LOOP BATCH termina o lote\n// (saida 0, \"done\"), liberando a proxima execucao agendada.\nconst staticData = $getWorkflowStaticData('global');\nstaticData._lockedAt = null;\nreturn $input.all();\n"
+      },
+      "id": "node-29",
+      "name": "LIBERAR LOCK",
+      "position": [
+        5872,
+        -1600
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "node-30",
+      "name": "Adquirir lease de entrega",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -100,
+        200
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://__SUPABASE_PROJECT_REF__.supabase.co/rest/v1/rpc/acquire_viral_delivery_lease",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "supabaseApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ {p_scope: 'viral-delivery:'+$workflow.id,p_owner:$execution.id,p_ttl:1800} }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1000,
+      "executeOnce": true
+    },
+    {
+      "id": "node-31",
+      "name": "Liberar lease de entrega",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        100,
+        400
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://__SUPABASE_PROJECT_REF__.supabase.co/rest/v1/rpc/release_viral_delivery_lease",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "supabaseApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ {p_scope: 'viral-delivery:'+$workflow.id,p_owner:$execution.id} }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1000,
+      "executeOnce": true
+    },
+    {
+      "id": "node-32",
+      "name": "Preparar erro operacional",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        300,
+        700
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const row = $('LOOP BATCH').item.json; const failure = $input.first().json; console.log('[DELIVERY_ERROR] ' + String(failure.error?.message || failure.message || 'API failure')); return [{json:{...row,_error:true,_errorMsg:String(failure.error?.message || failure.message || 'API failure')}}];"
+      }
+    }
+  ],
+  "nodeGroups": [
+    {
+      "id": "review",
+      "name": "Selecionar aprovados",
+      "nodeNames": [
+        "BUSCAR LINHAS OUTPUT",
+        "FILTRAR REVIEWED",
+        "WAIT 3s",
+        "RE-BUSCAR OUTPUT",
+        "CONFIRMAR STATUS"
+      ]
+    },
+    {
+      "id": "protected-delivery",
+      "name": "Entrega e recuperação",
+      "nodeNames": [
+        "LOOP BATCH",
+        "ATUALIZAR STATUS: Sending",
+        "BUSCAR CLIENTS CONFIG",
+        "PROCESSAR DADOS",
+        "IF CLIENTE VÁLIDO",
+        "MARCAR ERRO",
+        "BUSCAR PASTA MENSAL",
+        "RESOLVER PASTA",
+        "IF CRIAR PASTA",
+        "CRIAR PASTA MENSAL",
+        "DEFINIR FOLDER ID",
+        "COPIAR DOC REVISADO",
+        "PREPARAR DADOS PLANILHA",
+        "VERIFICAR ABA MENSAL",
+        "RESOLVER ABA",
+        "IF CRIAR ABA",
+        "CRIAR ABA MENSAL",
+        "GRAVAR NA PLANILHA CLIENTE",
+        "ATUALIZAR LINHA INTERNA",
+        "LOG SUCESSO",
+        "FORMATAR HEADERS",
+        "CONTROLE DE CONCORRENCIA",
+        "LIBERAR LOCK",
+        "Adquirir lease de entrega",
+        "Liberar lease de entrega",
+        "Preparar erro operacional"
+      ]
+    }
+  ]
+}
